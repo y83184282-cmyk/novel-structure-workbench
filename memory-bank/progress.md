@@ -1,0 +1,155 @@
+# Progress
+
+## 2026-06-22
+
+已完成：
+
+- 创建 `memory-bank/product-requirements-document.md`。
+- 创建 `memory-bank/tech-stack.md`。
+- 创建 `memory-bank/implementation-plan.md`。
+- 初始化 Next.js 项目配置文件。
+- 创建基础三栏首页界面。
+- 创建 `README.md`。
+- 安装 npm 依赖。
+- 运行 `npm run build`，生产构建通过。
+- 抽出共享工作台布局 `components/layout/workbench-shell.tsx`。
+- 实现基础路由：`/ideas`、`/outlines`、`/characters`、`/foreshadowing`、`/versions`、`/settings`。
+- 将根路径 `/` 重定向到 `/ideas`。
+- 重启开发服务器，并验证所有基础路由返回 200。
+- 创建 Prisma schema，包含 Project、Idea、OutlineNode、OutlineVersion、Character、Foreshadowing、Relation。
+- 创建 Prisma Client 单例封装 `lib/db/prisma.ts`。
+- 创建 `.env.example` 和本地 `.env`。
+- 生成 Prisma Client。
+- 创建初始 SQL migration，并通过 `prisma db execute` 应用到 SQLite。
+- 运行 seed，创建默认项目和示例灵感。
+- 使用 Prisma Client 查询确认默认项目存在，且包含 2 条灵感。
+- 运行 `npx tsc --noEmit`，类型检查通过。
+- 将 `/ideas` 改为从 SQLite 读取真实灵感数据。
+- 为灵感箱增加关键词搜索、类型筛选和状态筛选。
+- 更新 seed 为固定 ID 的 upsert，并清理旧版重复示例数据。
+- 重新执行 seed，默认项目当前包含 3 条示例灵感。
+- 运行 `npm run build`，构建通过，`/ideas` 为动态服务端页面。
+- 重启开发服务器，并验证 `/ideas`、类型筛选和关键词搜索返回正确内容。
+- 创建 `app/ideas/actions.ts`，实现灵感新增、编辑和删除 server actions。
+- 在 `/ideas` 页面加入新建灵感表单。
+- 将灵感卡片改为可编辑表单，支持修改标题、类型、状态和正文。
+- 为每条灵感加入删除表单。
+- 通过本地 multipart 表单提交验证新增、编辑、删除均能写入 SQLite。
+- 清理 CRUD 测试数据，默认项目保留 3 条 seed 示例灵感。
+- 将 `/outlines` 改为从 SQLite 读取真实大纲节点。
+- 创建 `app/outlines/actions.ts`，实现新增根节点和新增子节点。
+- 用 `details`/`summary` 渲染可展开折叠的大纲树。
+- 更新 seed，加入 6 个固定 ID 的大纲节点示例。
+- 通过本地 multipart 表单提交验证新增根节点和新增子节点均能写入 SQLite。
+- 清理大纲测试节点，默认项目保留 6 个 seed 示例大纲节点。
+- 回归验证 Step 1-8：Prisma schema、seed、TypeScript、生产构建、路由、灵感 CRUD、灵感筛选、大纲树和大纲新增节点均通过。
+- 实现大纲节点详情选中：点击树节点后通过 `selected` 参数显示对应详情。
+- 实现大纲节点详情编辑：支持修改标题、节点类型、状态和内容。
+- 实现大纲节点详情删除。
+- 验证大纲详情编辑和删除均能写入 SQLite，并清理测试数据。
+- 更新 seed，加入 3 个角色、2 条伏笔和 3 条大纲节点关联关系。
+- 实现大纲节点关联角色和关联伏笔。
+- 右侧面板显示当前节点已关联的角色和伏笔。
+- 右侧面板支持添加和移除关联。
+- 验证添加/移除关联均能写入 SQLite，并清理测试关联。
+- 更新 seed，给第 1 章加入手写初版 OutlineVersion，并设置为当前版本。
+- 实现大纲版本列表。
+- 实现新建版本。
+- 实现复制当前节点内容为版本。
+- 实现将指定版本设为当前版本。
+- 验证新建版本、复制版本、设为当前版本均能写入 SQLite，并清理测试版本。
+- 将用户提供的《同名者日记》男频恐怖成长无限流大纲整理进 SQLite。
+- 导入结果：29 个大纲节点、8 个角色、5 条伏笔、9 条关联关系、3 个第一次任务版本。
+- 将旧 seed 演示内容替换为新项目结构，项目名更新为 `同名者日记`。
+- 实现 `/versions` 动态版本对比页。
+- 版本对比页支持选择大纲节点、左侧版本和右侧版本。
+- 版本对比页支持并排展示两个版本，并标记当前采用版本。
+- 验证版本对比页的设为当前功能可写回 SQLite，并恢复默认当前版本。
+- 将 `/characters` 改为从 SQLite 读取真实角色数据。
+- 角色资料库支持关键词搜索和状态筛选。
+- 角色资料库右侧显示角色总数、当前显示数量和状态统计。
+- 验证 `/characters` 返回 200，且搜索“陈让”和筛选“可用”均能返回正确角色集合。
+- 创建 `app/characters/actions.ts`，实现角色新增、编辑和删除 server actions。
+- 角色卡片支持维护别名、年龄、身份、阵营、外貌、性格、目标、恐惧、秘密、弱点、人物弧光、结局状态和备注。
+- 角色卡片显示已关联的大纲节点入口。
+- 将 `/foreshadowing` 改为从 SQLite 读取真实伏笔数据。
+- 伏笔记录支持六列看板：未埋下、已埋下、待回收、已回收、需要修复、废弃。
+- 创建 `app/foreshadowing/actions.ts`，实现伏笔新增、编辑、删除和关联角色。
+- 伏笔编辑支持表面含义、真实含义、埋下位置、回收位置、状态和备注。
+- 实现伏笔提醒规则：已埋下但没有回收位置、待回收但没有回收节点、已回收但没有埋下位置。
+- 将顶部 `AI 拆分大纲` 入口指向 `/outlines?split=1`。
+- 创建 `app/outlines/outline-split-form.tsx`，实现大纲拆分输入框、费用和隐私提示、加载状态、API Key 缺失提示。
+- 运行 `npx tsc --noEmit`，类型检查通过。
+- 运行 `npm run build`，生产构建通过。
+- 重启开发服务器，并验证 `/characters`、`/foreshadowing`、`/outlines?split=1` 均返回 200。
+- 将 AI 接入要求从 OpenAI 专用调整为 OpenAI-compatible 通用 LLM API。
+- 当前默认验收配置改为 DeepSeek：`LLM_PROVIDER=deepseek`、`LLM_BASE_URL=https://api.deepseek.com`、`LLM_MODEL=deepseek-v4-flash`。
+- 创建 `app/api/outline-split/route.ts`，实现大纲拆分 API Route。
+- `/api/outline-split` 支持读取 `LLM_API_KEY`，并兼容旧的 `OPENAI_API_KEY`。
+- API Route 会调用配置的 `/chat/completions`，校验模型返回 JSON，并归一化为背景设定、主线目标、关键事件、人物关系、冲突、伏笔、章节建议。
+- 大纲拆分表单已接入 `/api/outline-split`，成功时展示结构化结果，当前不写入数据库。
+- 验证无 `LLM_API_KEY` 时 API 返回可读错误。
+- 重新运行 `npx tsc --noEmit`，类型检查通过。
+- 重新运行 `npm run build`，生产构建通过。
+- 重启开发服务器，并验证 `/outlines?split=1` 和 `/api/outline-split` 均正常响应。
+- 修复服务端和浏览器日期格式化差异可能导致的 hydration 错误，统一使用固定东八区格式。
+- 根布局允许浏览器扩展在 `html` 和 `body` 上附加属性，避免扩展造成无意义的 hydration 警告。
+- Step 20 拆分结果预览已支持逐条选择、按组全选、全部选择、取消结果和确认采用。
+- 新增 `/api/outline-split/commit`，只接收用户勾选的拆分项。
+- Step 21 写入逻辑会创建“AI 拆分结果 / 分类 / 内容项”三级大纲树，不覆盖已有节点。
+- AI 写入产生的每个节点都会创建 `ai_split` 版本并设为当前版本。
+- 运行 `npx tsc --noEmit`，类型检查通过。
+- 运行 `npm run build`，生产构建通过。
+- 验证 `/outlines?split=1` 返回 200，写入接口会拒绝空选择且不产生数据。
+- 将 `WorkbenchShell` 改为服务端布局组件，只保留左侧导航为独立客户端组件，避免 Server Action 表单跨越整页客户端 hydration 边界。
+- 顶部搜索框已改为真实的全局搜索入口。
+- 新增 `/search` 全局搜索页，可同时搜索灵感、大纲、角色和伏笔。
+- 搜索结果支持跳转到对应资料页面，大纲结果会直接选中具体节点。
+- 伏笔页新增 `q` 关键词过滤，支持从全局搜索结果定位伏笔。
+- Step 22 完成后重新运行类型检查和生产构建，均通过。
+- 新增 `/api/project-export`，导出完整项目 JSON 备份。
+- 新增 `/api/project-import`，导入前校验格式、数量、重复 ID 和全部引用关系。
+- 导入在单个数据库事务中执行；校验或写入失败不会留下半导入数据。
+- 设置页新增“导出 JSON 备份”和“导入 JSON 备份”，导入前会明确提示覆盖当前项目。
+- 备份包含灵感、大纲树、版本、角色、伏笔和关联关系，不包含 API Key。
+- Step 23 导入导出往返测试通过：3 条灵感、60 个大纲节点、34 个版本、8 个角色、5 条伏笔、9 条关系全部恢复。
+- 导出后原样导入的 JSON 内容完全一致，包括父子关系、当前版本和时间戳。
+- 无效备份返回 400，验证现有数据未被修改。
+- Step 24 自动验收部分完成，类型检查和生产构建通过。
+
+当前状态：
+
+- Step 1 项目基础结构已完成。
+- Step 2 基础三栏布局已完成初版。
+- Step 3 基础路由已完成。
+- Step 4 SQLite 和 Prisma 数据层已完成。
+- Step 5 核心数据模型已完成初版。
+- Step 6 灵感列表已完成。
+- Step 7 灵感新增、编辑和删除已完成。
+- Step 8 大纲树已完成。
+- Step 9 大纲节点详情已完成。
+- Step 10 大纲节点关联信息已完成。
+- Step 11 大纲版本保存已完成。
+- Step 12 版本左右对比已完成。
+- Step 13 角色列表已完成。
+- Step 14 角色卡编辑已完成。
+- Step 15 伏笔列表和看板已完成。
+- Step 16 伏笔编辑已完成。
+- Step 17 伏笔提醒规则已完成。
+- Step 18 大纲拆分输入界面已完成。
+- Step 19 OpenAI-compatible LLM API 调用已完成，并已通过用户 DeepSeek API 手动验收。
+- Step 20 拆分结果预览与选择已完成。
+- Step 21 拆分结果写入大纲树及版本记录已完成。
+- Step 22 全局搜索已完成。
+- Step 23 基础导入导出已完成。
+- Step 24 自动化验收已完成，剩余浏览器端最终人工确认。
+
+下一步：
+
+- 用户重启开发服务器后进行一次最终浏览器验收。
+- MVP 功能开发已完成。
+
+备注：
+
+- 当前环境中 `prisma migrate dev` 在 schema engine 阶段返回空错误。
+- 已使用 `prisma migrate diff` 生成 SQL migration，并用 `prisma db execute` 成功应用。

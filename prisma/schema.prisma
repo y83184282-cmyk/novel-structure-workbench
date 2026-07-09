@@ -1,0 +1,148 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Project {
+  id          String   @id @default(cuid())
+  name        String
+  description String   @default("")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  ideas          Idea[]
+  outlineNodes   OutlineNode[]
+  characters     Character[]
+  foreshadowings Foreshadowing[]
+  relations      Relation[]
+}
+
+model Idea {
+  id        String   @id @default(cuid())
+  projectId String
+  title     String
+  content   String   @default("")
+  type      String   @default("其他")
+  status    String   @default("未整理")
+  tags      String   @default("[]")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId])
+  @@index([type])
+  @@index([status])
+}
+
+model OutlineNode {
+  id               String   @id @default(cuid())
+  projectId        String
+  parentId         String?
+  currentVersionId String?
+  title            String
+  content          String   @default("")
+  nodeType         String   @default("其他")
+  status           String   @default("草稿")
+  sortOrder        Int      @default(0)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  project      Project          @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  parent       OutlineNode?     @relation("OutlineTree", fields: [parentId], references: [id], onDelete: SetNull)
+  children     OutlineNode[]    @relation("OutlineTree")
+  versions     OutlineVersion[]
+  plantedHooks Foreshadowing[]  @relation("PlantedForeshadowing")
+  payoffHooks  Foreshadowing[]  @relation("PayoffForeshadowing")
+
+  @@index([projectId])
+  @@index([parentId])
+  @@index([nodeType])
+  @@index([status])
+}
+
+model OutlineVersion {
+  id            String   @id @default(cuid())
+  outlineNodeId String
+  title         String
+  content       String   @default("")
+  source        String   @default("manual")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  outlineNode OutlineNode @relation(fields: [outlineNodeId], references: [id], onDelete: Cascade)
+
+  @@index([outlineNodeId])
+  @@index([source])
+}
+
+model Character {
+  id          String   @id @default(cuid())
+  projectId   String
+  name        String
+  aliases     String   @default("")
+  age         String   @default("")
+  identity    String   @default("")
+  faction     String   @default("")
+  appearance  String   @default("")
+  personality String   @default("")
+  goal        String   @default("")
+  fear        String   @default("")
+  secret      String   @default("")
+  weakness    String   @default("")
+  arc         String   @default("")
+  endingState String   @default("")
+  status      String   @default("未完善")
+  notes       String   @default("")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId])
+  @@index([status])
+}
+
+model Foreshadowing {
+  id                   String   @id @default(cuid())
+  projectId            String
+  plantedOutlineNodeId String?
+  payoffOutlineNodeId  String?
+  title                String
+  surfaceMeaning       String   @default("")
+  trueMeaning          String   @default("")
+  status               String   @default("未埋下")
+  notes                String   @default("")
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  project            Project      @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  plantedOutlineNode OutlineNode? @relation("PlantedForeshadowing", fields: [plantedOutlineNodeId], references: [id], onDelete: SetNull)
+  payoffOutlineNode  OutlineNode? @relation("PayoffForeshadowing", fields: [payoffOutlineNodeId], references: [id], onDelete: SetNull)
+
+  @@index([projectId])
+  @@index([plantedOutlineNodeId])
+  @@index([payoffOutlineNodeId])
+  @@index([status])
+}
+
+model Relation {
+  id           String   @id @default(cuid())
+  projectId    String
+  sourceType   String
+  sourceId     String
+  targetType   String
+  targetId     String
+  relationType String
+  createdAt    DateTime @default(now())
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId])
+  @@index([sourceType, sourceId])
+  @@index([targetType, targetId])
+}

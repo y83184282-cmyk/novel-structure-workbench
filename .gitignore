@@ -1,0 +1,34 @@
+# dependencies
+node_modules
+
+# next.js
+.next
+.next-*
+out
+
+# production
+build
+dist
+
+# local env files
+.env
+.env.local
+.env.*.local
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# database
+*.db
+*.db-journal
+
+# local build/cache metadata
+*.tsbuildinfo
+.vercel
+
+# local scratch files not needed by the app
+guangdong_2025_physics投档.pdf
+guangdong_2025_physics投档.txt
